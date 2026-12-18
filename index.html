@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HandYard | Nigeria's yard for trusted hands</title>
+<meta name="description" content="HandYard is Nigeria's marketplace for trusted hand workers. Book services or post a job, pay through HandYard, money held until the job is done.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171a1f'/%3E%3Cpath d='M20 44 L38 26 M34 18 a8 8 0 1 0 10 10 L38 34' stroke='%23ff6a00' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M36 46 l6 6 l12 -14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171a1f;--ink2:#23272f;--orange:#ff6a00;--orange2:#ff8a2a;--bg:#eef0f3;--card:#fff;--muted:#5c6470;--line:#dde1e8;--green:#0e9f6e;--amber:#d97706;--red:#dc2626;--radius:18px;--shadow:0 10px 30px rgba(23,26,31,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+label{font-weight:700;font-size:13px;display:block;margin:14px 0 6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* Floating pill header */
+.pillbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 24px));z-index:200;background:var(--ink);color:#fff;border-radius:999px;box-shadow:0 14px 36px rgba(23,26,31,.28);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px}
+.logo{display:flex;align-items:center;gap:9px;font-family:Sora,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+.logo .mark{width:34px;height:34px;flex:none}
+.logo .hand{color:#fff}.logo .yard{color:var(--orange)}
+.pill-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.pill-actions a,.pill-actions button{color:#e8eaee;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:0;background:transparent;white-space:nowrap}
+.pill-actions a:hover,.pill-actions button:hover{background:rgba(255,255,255,.10);color:#fff}
+.pill-actions .cta{background:var(--orange);color:#fff}
+.pill-actions .cta:hover{background:var(--orange2)}
+.menu-btn{display:flex;align-items:center;gap:8px}
+.burger{width:20px;height:14px;position:relative;flex:none}
+.burger i{position:absolute;left:0;width:100%;height:2.5px;background:#fff;border-radius:2px}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6px}.burger i:nth-child(3){top:12px}
+.dropdown{position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-8px);width:min(1020px,calc(100% - 24px));background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(23,26,31,.25);z-index:199;padding:26px;opacity:0;pointer-events:none;transition:.22s ease;max-height:calc(100vh - 100px);overflow:auto}
+.dropdown.open{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.dd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.dd-group h4{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:12px}
+.dd-group a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;font-weight:600;font-size:15px}
+.dd-group a:hover{background:var(--bg)}
+.badge-count{background:var(--orange);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}
+.dd-acc-head{display:none;width:100%;background:none;border:0;text-align:left;font-family:Sora,sans-serif;font-weight:700;font-size:16px;padding:14px 4px;align-items:center;justify-content:space-between}
+.dd-acc-head .chev{transition:.2s;color:var(--orange);font-size:18px}
+.dd-group.open .chev{transform:rotate(180deg)}
+/* Layout */
+main{padding-top:96px;min-height:70vh}
+.hero{background:linear-gradient(135deg,#171a1f 0%,#23272f 62%,#3a2413 130%);color:#fff;border-radius:28px;padding:56px 48px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.45),transparent 65%)}
+.hero h1{font-size:clamp(34px,5.4vw,58px);max-width:640px;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:#c9ced8;max-width:560px;margin:18px 0 26px;font-size:17px;position:relative;z-index:1}
+.hero-search{display:flex;gap:10px;max-width:640px;position:relative;z-index:1;flex-wrap:wrap}
+.hero-search input{flex:1;min-width:220px;border:0;padding:15px 18px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:0;font-weight:800;font-size:15px;padding:13px 24px;border-radius:999px;transition:.15s}
+.btn:hover{background:var(--orange2);transform:translateY(-1px)}
+.btn.dark{background:var(--ink)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.small{padding:9px 16px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-stats b{font-family:Sora,sans-serif;font-size:24px;display:block}
+.hero-stats span{color:#9aa2b1;font-size:13px;font-weight:600}
+.section{padding:52px 0 8px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(24px,3.4vw,34px)}
+.section-head p{color:var(--muted);max-width:560px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:0 2px 10px rgba(23,26,31,.05);border:1px solid rgba(23,26,31,.04)}
+.card.hover:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.card.hover{transition:.18s}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#fff1e6;color:#c24e00}
+.tag.grey{background:var(--bg);color:var(--muted)}
+.tag.green{background:#e6f7ef;color:#087a52}
+.tag.dark{background:var(--ink);color:#fff}
+.avatar{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:Sora,sans-serif;font-weight:800;font-size:19px;color:#fff;flex:none}
+.worker-top{display:flex;gap:14px;align-items:center}
+.worker-top h3{font-size:17px}
+.meta{color:var(--muted);font-size:13.5px;font-weight:600}
+.price{font-family:Sora,sans-serif;font-weight:800;font-size:19px}
+.meter{margin:14px 0 4px}
+.meter-bar{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--green),#f5c542,var(--red));position:relative}
+.meter-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%)}
+.meter-label{font-size:12.5px;font-weight:800;margin-top:7px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filters input,.filters select{width:auto;flex:1;min-width:160px;border-radius:999px;padding:11px 16px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.switch{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.switch input{width:auto;accent-color:var(--orange)}
+.split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.split div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.split span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block}
+.split b{font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step-num{width:42px;height:42px;border-radius:13px;background:var(--ink);color:var(--orange);font-family:Sora,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.feature-icon{width:48px;height:48px;border-radius:14px;background:#fff1e6;color:var(--orange);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.feature-icon svg{width:26px;height:26px}
+.page-hero{padding:26px 0 8px}
+.page-hero h1{font-size:clamp(30px,4.6vw,46px)}
+.page-hero p{color:var(--muted);max-width:680px;margin-top:10px;font-size:16.5px}
+.two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
+.prose h3{margin:24px 0 8px;font-size:19px}
+.prose p,.prose li{color:#39404b;margin-bottom:10px}
+.prose ul{padding-left:20px}
+.notice{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:14px;padding:16px 18px;font-weight:600;font-size:14.5px;margin:18px 0}
+.notice.green{background:#ecfdf5;border-color:#a7f3d0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px}
+th{background:var(--ink);color:#fff;font-family:Sora,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.check-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.check-item input{width:20px;height:20px;accent-color:var(--orange);flex:none;margin-top:2px}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:99px;transition:.3s}
+.status{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:var(--bg)}
+.status.held{background:#fff1e6;color:#c24e00}.status.done{background:#e6f7ef;color:#087a52}.status.dispute{background:#fee2e2;color:#b91c1c}
+.msg-thread{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:6px 2px}
+.bubble{max-width:78%;padding:11px 15px;border-radius:16px;background:var(--bg);font-size:14.5px}
+.bubble.me{align-self:flex-end;background:var(--ink);color:#fff}
+.bubble small{display:block;opacity:.65;font-size:11px;margin-top:4px;font-weight:700}
+.faq details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:10px;border:1px solid rgba(23,26,31,.05)}
+.faq summary{font-family:Sora,sans-serif;font-weight:700;cursor:pointer}
+.faq p{color:var(--muted);margin-top:8px}
+footer{background:var(--ink);color:#c9ced8;margin-top:70px;padding:56px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:30px}
+footer h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+footer a{display:block;padding:5px 0;font-size:14.5px;font-weight:600}
+footer a:hover{color:var(--orange2)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.bottom-bar{display:none}
+#toTop{position:fixed;right:22px;bottom:26px;width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;z-index:190;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(23,26,31,.32);opacity:0;pointer-events:none;transform:translateY(14px);transition:.25s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+#toTop .arrow{font-size:20px;font-weight:800;line-height:1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;padding:14px 22px;border-radius:999px;z-index:300;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.empty h3{color:var(--ink);margin-bottom:8px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:22px}
+.kpi .card b{font-family:Sora,sans-serif;font-size:28px;display:block}
+.kpi .card span{color:var(--muted);font-weight:700;font-size:13px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ba div{border-radius:14px;height:110px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.ba .before{background:linear-gradient(135deg,#6b7280,#374151)}
+.ba .after{background:linear-gradient(135deg,var(--orange),#c24e00)}
+@media(max-width:900px){
+ .dd-grid{grid-template-columns:1fr;gap:0}
+ .dd-group{border-bottom:1px solid var(--line);padding:4px 0}
+ .dd-group h4{display:none}
+ .dd-acc-head{display:flex}
+ .dd-links{display:none;padding-bottom:10px}
+ .dd-group.open .dd-links{display:block}
+ .two-col{grid-template-columns:1fr}
+ .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ main{padding-top:84px}
+ .pillbar{padding:7px 8px 7px 13px}
+ .logo{font-size:18px}.logo .mark{width:29px;height:29px}
+ .pill-actions a,.pill-actions .hide-m{display:none}
+ .pill-actions button{padding:9px 11px}
+ .hero{padding:38px 24px;border-radius:22px}
+ .dropdown{top:68px;padding:14px 18px}
+ .bottom-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:180;background:var(--ink);border-radius:999px;padding:8px;justify-content:space-around;box-shadow:0 14px 34px rgba(23,26,31,.3)}
+ .bottom-bar a{color:#c9ced8;font-size:11.5px;font-weight:800;text-align:center;padding:6px 8px;border-radius:999px}
+ .bottom-bar a.active{color:#fff;background:rgba(255,255,255,.12)}
+ .bottom-bar .ic{display:block;font-size:17px;line-height:1.2}
+ #toTop{bottom:92px;right:16px;width:50px;height:50px}
+ footer{padding-bottom:110px}
+ .split{grid-template-columns:1fr 1fr 1fr;gap:7px}
+ .split b{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="pillbar">
+  <a class="logo" href="#/home" aria-label="HandYard home">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#23272f"/><path d="M19 45 L37 27 M33 17 a9 9 0 1 0 11 11 L38 34" stroke="#ff6a00" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M35 47 l6 6 l13 -15" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><span class="hand">Hand</span><span class="yard">Yard</span></span>
+  </a>
+  <nav class="pill-actions">
+    <a href="#/signin">Sign in</a>
+    <a href="#/become">Become a worker</a>
+    <a class="cta hide-m" href="#/post">Post a job</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="hide-m">Menu</span><span class="burger"><i></i><i></i><i></i></span></button>
+  </nav>
+</header>
+<div class="dropdown" id="dropdown" role="menu"></div>
+<main id="app"></main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#/home" style="margin-bottom:14px"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#23272f"/><path d="M19 45 L37 27 M33 17 a9 9 0 1 0 11 11 L38 34" stroke="#ff6a00" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M35 47 l6 6 l13 -15" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="hand">Hand</span><span class="yard">Yard</span></span></a>
+        <p style="max-width:300px;font-size:14.5px">Nigeria's yard for trusted hands. Every trade, every state, money held until the job is done.</p>
+        <p style="margin-top:14px"><span class="tag">Prototype demo</span></p>
+      </div>
+      <div><h4>Marketplace</h4><a href="#/explore">Explore services</a><a href="#/jobs">Job board</a><a href="#/post">Post a job</a><a href="#/become">Become a worker</a><a href="#/estate">Estate and Landlord Plan</a></div>
+      <div><h4>Your HandYard</h4><a href="#/orders">My orders</a><a href="#/messages">Messages</a><a href="#/ogas">My Ogas</a><a href="#/settings">Settings</a><a href="#/signin">Sign in</a></div>
+      <div><h4>Trust and support</h4><a href="#/trust">Trust and Safety</a><a href="#/disputes">Dispute Centre</a><a href="#/warranty">No-Story Warranty</a><a href="#/pricing">Pricing and Fees</a><a href="#/help">Help Centre</a></div>
+      <div><h4>Company and legal</h4><a href="#/about">About</a><a href="#/how">How it works</a><a href="#/contact">Contact</a><a href="#/terms">Terms of Service</a><a href="#/privacy">Privacy Policy</a><a href="#/refunds">Refunds and Cancellation</a><a href="#/guidelines">Community Guidelines</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 HandYard. Prototype demo. No real money moves on this site.</span><span>All 36 states plus the FCT.</span></div>
+  </div>
+</footer>
+<nav class="bottom-bar" id="bottomBar">
+  <a href="#/home" data-route="home"><span class="ic">⌂</span>Home</a>
+  <a href="#/explore" data-route="explore"><span class="ic">◎</span>Explore</a>
+  <a href="#/post" data-route="post"><span class="ic">＋</span>Post job</a>
+  <a href="#/jobs" data-route="jobs"><span class="ic">▤</span>Jobs</a>
+  <a href="#/orders" data-route="orders"><span class="ic">✓</span>Orders</a>
+</nav>
+<button id="toTop" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/><circle id="ringProg" cx="27" cy="27" r="24" fill="none" stroke="#ff6a00" stroke-width="3" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg>
+  <span class="arrow">↑</span>
+</button>
+<div class="toast" id="toast"></div>
+<script>
+const TRADES=["Plumbing","Electrical","Carpentry","Mechanic","Tailoring","Hair and Beauty","Painting","Tiling","Welding","Masonry","AC and Fridge","Generator Repair","Cleaning","Catering","Shoemaking","Solar and Inverter"];
+const STATES=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT Abuja","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+const COLORS=["#ff6a00","#0e9f6e","#2563eb","#7c3aed","#db2777","#0891b2","#d97706","#4d7c0f"];
+const WORKERS=[
+["Tunde Bakare","Plumbing","Lagos","Ikeja",18000,4.9,132,true,true,"Leak repairs, bathroom fitting and full pipe runs. Neat work, fair price, no stories."],
+["Chiamaka Osei","Tailoring","Enugu","Independence Layout",25000,5.0,98,true,false,"Ankara, aso-ebi and corporate wear with perfect finishing. Fittings at your home."],
+["Ibrahim Musa","Electrical","Kano","Nassarawa",15000,4.8,176,true,true,"Wiring, inverter changeover, fault tracing and prepaid meter issues sorted same day."],
+["Funke Adeyemi","Hair and Beauty","Oyo","Ibadan",12000,4.9,210,false,true,"Braids, wig installation and makeup for owambe. Gentle hands, sharp finishing."],
+["Emeka Nwosu","Mechanic","Rivers","Port Harcourt",30000,4.7,154,true,false,"Engine diagnostics, brake work and full servicing for Japanese and Korean cars."],
+["Aisha Bello","Catering","FCT Abuja","Wuse",85000,4.9,67,true,false,"Small chops, jollof for events and weekly meal prep. Clean kitchen, big taste."],
+["Segun Olatunji","Carpentry","Ogun","Abeokuta",45000,4.8,88,true,true,"Wardrobes, kitchen cabinets and doors built to last. Measured twice, cut once."],
+["Ngozi Eze","Cleaning","Lagos","Lekki",20000,4.9,240,false,true,"Deep cleaning, post-construction cleaning and move-in cleaning with my own team."],
+["Yusuf Abdullahi","Generator Repair","Kaduna","Kaduna North",16000,4.6,119,true,true,"Generator servicing, rewinding and carburettor work. I come with spare parts."],
+["Blessing Okon","Painting","Akwa Ibom","Uyo",60000,4.8,74,false,false,"Interior and exterior painting, screeding and wallpaper. Clean lines, no paint on your tiles."],
+["Olumide Ajayi","AC and Fridge","Lagos","Surulere",22000,4.7,143,true,true,"AC installation, gas refill and fridge repair. Cooling guaranteed or I return free."],
+["Halima Garba","Shoemaking","Sokoto","Sokoto North",14000,4.9,56,true,false,"Handmade leather shoes and sandals, plus quality repairs that make old shoes new."],
+["Peter Oche","Tiling","Benue","Makurdi",55000,4.8,81,true,false,"Floor and wall tiling, marble and granite finishing. Level work, tight joints."],
+["Kemi Adebayo","Solar and Inverter","Osun","Osogbo",120000,5.0,63,true,true,"Inverter and solar installation sized to your load. Say goodbye to generator noise."],
+["Musa Danladi","Welding","Plateau","Jos",35000,4.7,92,false,false,"Gates, burglary proof, tanks and metal fabrication. Strong welds, clean finishing."],
+["Adaeze Obi","Hair and Beauty","Anambra","Awka",10000,4.8,187,false,true,"Natural hair care, locs and braiding. Your hair health comes first."],
+["Femi Ogunleye","Masonry","Ondo","Akure",70000,4.6,58,true,false,"Block laying, plastering and fence work with a reliable team. Daily photo updates."],
+["Rabi Suleiman","Tailoring","Katsina","Katsina",18000,4.9,104,true,false,"Kaftans, hijab styles and children's wear. Modest fashion done beautifully."],
+["Victor Essien","Electrical","Cross River","Calabar",14000,4.8,129,false,true,"House wiring, lighting design and fault repair. Safety first, always."],
+["Grace Mensah","Catering","Delta","Asaba",65000,4.9,71,false,true,"Delta delicacies, banga and starch, party catering for 20 to 500 guests."]
+].map((w,i)=>({id:i+1,name:w[0],trade:w[1],state:w[2],city:w[3],price:w[4],rating:w[5],jobs:w[6],trusted:w[7],now:w[8],bio:w[9],color:COLORS[i%8]}));
+const SEED_JOBS=[
+["Fix leaking kitchen sink and replace tap","Plumbing","Lagos","Yaba",22000,14000,6000,2000,"Water pooling under the sink since yesterday. Need it fixed today if possible.",3],
+["Sew 6 aso-ebi outfits for a wedding","Tailoring","Oyo","Ibadan",90000,70000,15000,5000,"Ankara already bought. Wedding is in three weeks. Styles will be sent by photo.",5],
+["Generator will not start, needs urgent repair","Generator Repair","FCT Abuja","Gwarinpa",25000,15000,7000,3000,"7.5kva generator cranks but will not pick. Children at home, no light since morning.",7],
+["Paint a 3 bedroom flat, interior only","Painting","Rivers","Port Harcourt",180000,110000,55000,15000,"Fresh paint before tenants move in. Walls already screeded. Two colours.",4],
+["Install 1.5hp AC and service two others","AC and Fridge","Lagos","Ajah",65000,40000,18000,7000,"New AC in the master bedroom. The other two need gas and deep cleaning.",6],
+["Build a 6 door wardrobe with mirrors","Carpentry","Ogun","Sango Ota",320000,150000,150000,20000,"HDF boards preferred. Bring samples. Wardrobe wall is 12 feet wide.",2],
+["Deep clean a duplex after renovation","Cleaning","Lagos","Ikoyi",80000,55000,15000,10000,"Post-construction dust everywhere. Team of at least four needed.",8],
+["Car AC not cooling, diagnose and fix","Mechanic","Enugu","Enugu",45000,25000,15000,5000,"Toyota Camry 2015. Gas was refilled last month and it leaked out again.",3],
+["Tile a bathroom and kitchen floor","Tiling","Anambra","Onitsha",140000,80000,45000,15000,"Tiles already on site. About 28 square metres total.",4],
+["Braids for three sisters this weekend","Hair and Beauty","Osun","Ile-Ife",36000,30000,2000,4000,"Knotless braids, medium length. We have the attachment ready.",9],
+["Wire a new 4 bedroom bungalow","Electrical","Kwara","Ilorin",450000,260000,160000,30000,"Conduit wiring, distribution board and earthing. Building plan available.",5],
+["Cater small chops for 100 guests","Catering","Delta","Warri",150000,60000,75000,15000,"Spring rolls, samosa, puff puff and grilled chicken. Event is Saturday.",6]
+].map((j,i)=>({id:i+1,title:j[0],trade:j[1],state:j[2],city:j[3],budget:j[4],labour:j[5],materials:j[6],transport:j[7],desc:j[8],bids:j[9],sample:true}));
+const store={
+ get(k,d){try{const v=localStorage.getItem("hy_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("hy_"+k,JSON.stringify(v))}catch(e){}}
+};
+let myJobs=store.get("jobs",[]);
+let orders=store.get("orders",[]);
+let ogas=store.get("ogas",[]);
+let disputes=store.get("disputes",[]);
+let messages=store.get("messages",[{from:"Tunde Bakare",text:"Good afternoon. I can come today by 4pm to check the leak. The quote covers labour, materials and transport separately.",me:false,when:"Sample chat"}]);
+let badge=store.get("badge",{});
+let estate=store.get("estate",null);
+const app=document.getElementById("app");
+const naira=n=>"₦"+Number(n).toLocaleString("en-NG");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials=n=>n.split(" ").map(x=>x[0]).slice(0,2).join("");
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400)}
+function meter(price,trade){
+ const peers=WORKERS.filter(w=>w.trade===trade).map(w=>w.price);
+ const avg=peers.length?peers.reduce((a,b)=>a+b,0)/peers.length:price;
+ const lo=Math.round(avg*.75/1000)*1000,hi=Math.round(avg*1.35/1000)*1000;
+ const pct=Math.max(4,Math.min(96,((price-lo)/(hi-lo))*100));
+ const label=price<avg*.9?"Below typical":price>avg*1.2?"Above typical":"Fair price";
+ const col=label==="Fair price"?"var(--green)":label==="Below typical"?"#2563eb":"var(--amber)";
+ return `<div class="meter"><div class="meter-bar"><span class="meter-dot" style="left:${pct}%"></span></div><div class="meter-label" style="color:${col}">Fair Price Meter: ${label} · typical ${naira(lo)} to ${naira(hi)} <span style="color:var(--muted);font-weight:600">(prototype estimate)</span></div></div>`;
+}
+function workerCard(w){
+ return `<article class="card hover">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px"><span class="tag grey">Sample</span>${w.trusted?'<span class="tag dark">✓ HandYard Trusted</span>':""}${w.now?'<span class="tag green">● Available now</span>':""}</div>
+  <div class="worker-top"><div class="avatar" style="background:${w.color}">${initials(w.name)}</div>
+  <div><h3>${w.name}</h3><div class="meta">${w.trade} · ${w.city}, ${w.state}</div><div class="meta">★ ${w.rating.toFixed(1)} · ${w.jobs} jobs done</div></div></div>
+  <p style="color:var(--muted);font-size:14.5px;margin:14px 0 4px">${w.bio}</p>
+  ${meter(w.price,w.trade)}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><div><span class="meta">From</span><div class="price">${naira(w.price)}</div></div>
+  <div style="display:flex;gap:8px"><button class="btn ghost small" onclick="toggleOga(${w.id})">${ogas.includes(w.id)?"♥ Saved":"♡ My Ogas"}</button><a class="btn small" href="#/worker/${w.id}">View</a></div></div>
+ </article>`;
+}
+function jobCard(j){
+ const total=j.labour+j.materials+j.transport;
+ return `<article class="card hover">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${j.sample?'<span class="tag grey">Sample</span>':'<span class="tag green">Your job</span>'}<span class="tag">${j.trade}</span><span class="tag grey">${j.bids||0} bids</span></div>
+  <h3 style="font-size:18px">${esc(j.title)}</h3>
+  <div class="meta" style="margin:6px 0">${j.city}, ${j.state} · Budget <b style="color:var(--ink)">${naira(j.budget)}</b></div>
+  <p style="color:var(--muted);font-size:14.5px">${esc(j.desc)}</p>
+  <div class="split"><div><span>Labour</span><b>${naira(j.labour)}</b></div><div><span>Materials</span><b>${naira(j.materials)}</b></div><div><span>Transport</span><b>${naira(j.transport)}</b></div></div>
+  ${meter(total,j.trade)}
+  <div style="display:flex;gap:8px;margin-top:14px"><a class="btn small" href="#/job/${j.id}">View and bid</a><button class="btn ghost small" onclick="talkAm()">🎙 TalkAm bid</button></div>
+ </article>`;
+}
+function talkAm(){toast("TalkAm: record your bid in Pidgin, Yoruba, Igbo, Hausa or English. Prototype demo, no recording saved.")}
+function toggleOga(id){
+ if(ogas.includes(id)){ogas=ogas.filter(x=>x!==id);toast("Removed from My Ogas")}else{ogas.push(id);toast("Saved to My Ogas. Rebook in one tap anytime.")}
+ store.set("ogas",ogas);render();
+}
+const ICONS={
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+ camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>',
+ receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>'
+};
+function feature(icon,title,text){return `<article class="card hover"><div class="feature-icon">${ICONS[icon]}</div><h3 style="font-size:17px;margin-bottom:7px">${title}</h3><p style="color:var(--muted);font-size:14.5px">${text}</p></article>`}
+function viewHome(){
+ const featured=[...WORKERS].sort((a,b)=>b.rating-a.rating).slice(0,6);
+ return `<div class="wrap">
+ <section class="hero">
+  <span class="tag" style="position:relative;z-index:1">All 36 states plus the FCT</span>
+  <h1 style="margin-top:16px">Find a trusted hand. <em>Pay only when the job is done.</em></h1>
+  <p>HandYard is Nigeria's yard for trusted hands. Book a plumber, tailor, mechanic, caterer or any hand worker near you, or post your job and let workers bid. Your money stays held with HandYard until you release the completion code.</p>
+  <form class="hero-search" onsubmit="event.preventDefault();location.hash='#/explore?q='+encodeURIComponent(this.q.value)">
+   <input name="q" placeholder="Try plumber in Lagos, tailor in Enugu, generator repair...">
+   <button class="btn" type="submit">Search the yard</button>
+   <a class="btn ghost" href="#/post">Post a job</a>
+  </form>
+  <div class="hero-stats">
+   <div><b>16+</b><span>Trades covered</span></div>
+   <div><b>37</b><span>States plus FCT</span></div>
+   <div><b>5%</b><span>Commission, no lead fee</span></div>
+   <div><b>30 days</b><span>No-Story Warranty</span></div>
+  </div>
+ </section>
+ <section class="section">
+  <div class="section-head"><div><h2>Browse by trade</h2><p>Every hand worker, not only home repairs. Pick a trade to see sample workers near you.</p></div><a class="btn ghost small" href="#/explore">Explore all</a></div>
+  <div class="chip-row">${TRADES.map(t=>`<a class="chip" href="#/explore?trade=${encodeURIComponent(t)}">${t}</a>`).join("")}</div>
+ </section>
+ <section class="section" style="padding-top:10px">
+  <div class="section-head"><div><h2>Top rated hands</h2><p>Sample workers shown for the prototype. Every sample is labelled Sample. Real workers join with phone verification, and the HandYard Trusted badge is earned.</p></div><a class="btn ghost small" href="#/explore">See all workers</a></div>
+  <div class="grid">${featured.map(workerCard).join("")}</div>
+ </section>
+ <section class="section">
+  <div class="section-head"><div><h2>Open jobs on the board</h2><p>Customers post the job, workers bid with labour, materials and transport split out clearly.</p></div><a class="btn ghost small" href="#/jobs">Open job board</a></div>
+  <div class="grid">${SEED_JOBS.slice(0,3).map(jobCard).join("")}</div>
+ </section>
+ <section class="section">
+  <div class="section-head"><div><h2>How HandYard protects both sides</h2><p>Built for how Nigeria really works, with proof at every step.</p></div></div>
+  <div class="grid3">
+   ${feature("wallet","Money held until done","You pay through HandYard. The money is held, not handed over. The worker starts knowing the money is secured, you release it only when the job is truly done.")}
+   ${feature("scale","Fair Price Meter","See the typical price range for that job in your state before you agree. Every quote is labelled below typical, fair, or above typical.")}
+   ${feature("mic","TalkAm voice posting","Post a job or send a quote by voice note in Pidgin, Yoruba, Igbo, Hausa or English. No long typing needed.")}
+   ${feature("shield","30-day No-Story Warranty","If the same fault returns within 30 days, the worker comes back and fixes it free. No stories.")}
+   ${feature("camera","Verified before and after","Portfolios show before and after photos from real completed HandYard jobs only, so nobody steals another person's work.")}
+   ${feature("receipt","Materials receipt check","Workers upload materials receipts and leftover materials are recorded at the end, so materials money never causes a fight.")}
+   ${feature("pin","Arrival check-in","The worker checks in on arrival and you confirm it. The record protects both of you.")}
+   ${feature("heart","My Ogas","Save the workers you trust and rebook them in one tap. Your own yard of reliable hands.")}
+   ${feature("home","Estate and Landlord Plan","Monthly generator, plumbing and electrical checks for compounds and estates, with priority emergency callouts.")}
+  </div>
+ </section>
+ <section class="section">
+  <div class="hero" style="padding:44px 40px">
+   <h2 style="font-size:clamp(26px,4vw,38px);position:relative;z-index:1">Are you a hand worker?<br><span style="color:var(--orange)">Your skill deserves steady work.</span></h2>
+   <p>Join free with phone verification. List your services, bid on jobs near you, and keep 95% of every job before payment-company charges. No lead fees, ever.</p>
+   <a class="btn" href="#/become" style="position:relative;z-index:1">Become a worker</a>
+  </div>
+ </section>
+ </div>`;
+}
+let exploreState={q:"",trade:"All",state:"All states",now:false};
+function viewExplore(params){
+ if(params.get("q")!==null)exploreState.q=params.get("q");
+ if(params.get("trade"))exploreState.trade=params.get("trade");
+ let list=WORKERS.filter(w=>{
+  const q=exploreState.q.toLowerCase();
+  return (exploreState.trade==="All"||w.trade===exploreState.trade)
+   &&(exploreState.state==="All states"||w.state===exploreState.state)
+   &&(!exploreState.now||w.now)
+   &&(!q||(w.name+" "+w.trade+" "+w.city+" "+w.state).toLowerCase().includes(q));
+ });
+ return `<div class="wrap">
+ <div class="page-hero"><span class="tag">Explore</span><h1 style="margin-top:12px">Find your hand worker</h1><p>Browse services across every trade and every state. Sample workers are labelled Sample. Use Available now for urgent jobs today.</p></div>
+ <div class="filters" style="margin-top:24px">
+  <input placeholder="Search trade, name or city" value="${esc(exploreState.q)}" oninput="exploreState.q=this.value;refreshExplore()">
+  <select onchange="exploreState.trade=this.value;render()"><option>All</option>${TRADES.map(t=>`<option ${exploreState.trade===t?"selected":""}>${t}</option>`).join("")}</select>
+  <select onchange="exploreState.state=this.value;render()"><option>All states</option>${STATES.map(s=>`<option ${exploreState.state===s?"selected":""}>${s}</option>`).join("")}</select>
+  <label class="switch" style="margin:0"><input type="checkbox" ${exploreState.now?"checked":""} onchange="exploreState.now=this.checked;render()"> Available now</label>
+ </div>
+ <div class="chip-row"><button class="chip ${exploreState.trade==="All"?"active":""}" onclick="exploreState.trade='All';render()">All trades</button>${TRADES.map(t=>`<button class="chip ${exploreState.trade===t?"active":""}" onclick="exploreState.trade='${t}';render()">${t}</button>`).join("")}</div>
+ <div id="exploreGrid">${list.length?`<div class="grid">${list.map(workerCard).join("")}</div>`:`<div class="card empty"><h3>No sample workers match yet</h3><p>Try another trade or state, or post the job and let workers come to you.</p><br><a class="btn" href="#/post">Post a job</a></div>`}</div>
+ </div>`;
+}
+function refreshExplore(){
+ const q=exploreState.q.toLowerCase();
+ const list=WORKERS.filter(w=>(exploreState.trade==="All"||w.trade===exploreState.trade)&&(exploreState.state==="All states"||w.state===exploreState.state)&&(!exploreState.now||w.now)&&(!q||(w.name+" "+w.trade+" "+w.city+" "+w.state).toLowerCase().includes(q)));
+ document.getElementById("exploreGrid").innerHTML=list.length?`<div class="grid">${list.map(workerCard).join("")}</div>`:`<div class="card empty"><h3>No sample workers match yet</h3><p>Try another search.</p></div>`;
+}
+function viewWorker(id){
+ const w=WORKERS.find(x=>x.id===id)||WORKERS[0];
+ const others=WORKERS.filter(x=>x.trade===w.trade&&x.id!==w.id).slice(0,3);
+ return `<div class="wrap">
+ <div class="page-hero"><a href="#/explore" class="meta">← Back to explore</a></div>
+ <div class="two-col">
+  <div>
+   <article class="card">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="tag grey">Sample worker</span>${w.trusted?'<span class="tag dark">✓ HandYard Trusted</span>':""}${w.now?'<span class="tag green">● Available now</span>':""}<span class="tag">Phone verified</span></div>
+    <div class="worker-top"><div class="avatar" style="background:${w.color};width:74px;height:74px;font-size:25px;border-radius:20px">${initials(w.name)}</div>
+    <div><h1 style="font-size:30px">${w.name}</h1><div class="meta" style="font-size:15px">${w.trade} · ${w.city}, ${w.state}</div><div class="meta">★ ${w.rating.toFixed(1)} average · ${w.jobs} jobs completed</div></div></div>
+    <p style="margin:20px 0;color:#39404b">${w.bio} I price every job with labour, materials and transport split out, and my work carries the 30-day No-Story Warranty.</p>
+    <h3 style="margin:22px 0 6px">Verified before and after</h3>
+    <p class="meta">From completed HandYard jobs only. Sample images shown for the prototype.</p>
+    <div class="ba"><div class="before">Before · Sample</div><div class="after">After · Sample</div></div>
+    <div class="ba"><div class="before">Before · Sample</div><div class="after">After · Sample</div></div>
+    <h3 style="margin:22px 0 10px">What customers say</h3>
+    <div class="check-item"><div><b>Sample review</b><p class="meta">Arrived on time, explained the price split clearly, and the work has held for months. I released the code happily.</p></div></div>
+    <div class="check-item"><div><b>Sample review</b><p class="meta">The Fair Price Meter helped me know the quote was fair before I paid into hold.</p></div></div>
+   </article>
+   ${others.length?`<section class="section"><div class="section-head"><h2>More ${w.trade} hands</h2></div><div class="grid">${others.map(workerCard).join("")}</div></section>`:""}
+  </div>
+  <aside class="card" style="position:sticky;top:96px">
+   <span class="meta">Service from</span><div class="price" style="font-size:30px">${naira(w.price)}</div>
+   ${meter(w.price,w.trade)}
+   <div class="split"><div><span>Labour</span><b>${naira(Math.round(w.price*.6))}</b></div><div><span>Materials</span><b>${naira(Math.round(w.price*.3))}</b></div><div><span>Transport</span><b>${naira(Math.round(w.price*.1))}</b></div></div>
+   <p class="meta">You pay through HandYard and the money is held until you release the completion code. Prototype demo, no real money moves.</p>
+   <button class="btn" style="width:100%;justify-content:center;margin-top:16px" onclick="hireWorker(${w.id})">Hire ${w.name.split(" ")[0]}</button>
+   <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="toggleOga(${w.id})">${ogas.includes(w.id)?"♥ Saved in My Ogas":"♡ Save to My Ogas"}</button>
+   <a class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" href="#/messages">Message worker</a>
+   <div class="notice green" style="margin-bottom:0">30-day No-Story Warranty included. Same fault returns, free fix.</div>
+  </aside>
+ </div></div>`;
+}
+function hireWorker(id){
+ const w=WORKERS.find(x=>x.id===id);
+ const order={id:Date.now(),title:w.trade+" service with "+w.name,worker:w.name,amount:w.price,status:"awaiting payment",code:String(Math.floor(100000+Math.random()*900000)),created:new Date().toLocaleDateString("en-NG")};
+ orders.unshift(order);store.set("orders",orders);
+ toast("Order created. Pay into hold to start, prototype demo.");
+ location.hash="#/orders";
+}
+let jobFilter={trade:"All",state:"All states",q:""};
+function viewJobs(){
+ const all=[...myJobs,...SEED_JOBS];
+ const list=all.filter(j=>(jobFilter.trade==="All"||j.trade===jobFilter.trade)&&(jobFilter.state==="All states"||j.state===jobFilter.state)&&(!jobFilter.q||(j.title+" "+j.city+" "+j.state).toLowerCase().includes(jobFilter.q.toLowerCase())));
+ return `<div class="wrap">
+ <div class="page-hero"><span class="tag">Job board</span><h1 style="margin-top:12px">Open jobs waiting for bids</h1><p>Workers bid with labour, materials and transport split. Customers compare with the Fair Price Meter and pick with confidence. Sample jobs are labelled Sample.</p></div>
+ <div class="filters" style="margin-top:24px">
+  <input placeholder="Search jobs or city" value="${esc(jobFilter.q)}" oninput="jobFilter.q=this.value;renderKeep(this)">
+  <select onchange="jobFilter.trade=this.value;render()"><option>All</option>${TRADES.map(t=>`<option ${jobFilter.trade===t?"selected":""}>${t}</option>`).join("")}</select>
+  <select onchange="jobFilter.state=this.value;render()"><option>All states</option>${STATES.map(s=>`<option ${jobFilter.state===s?"selected":""}>${s}</option>`).join("")}</select>
+  <a class="btn" href="#/post">Post a job</a>
+ </div>
+ ${list.length?`<div class="grid">${list.map(jobCard).join("")}</div>`:`<div class="card empty"><h3>No jobs match</h3><p>Clear the filters or post the first job in this area.</p></div>`}
+ </div>`;
+}
+function renderKeep(el){const v=el.value;render();const n=document.querySelector(".filters input");if(n){n.focus();n.setSelectionRange(v.length,v.length)}}
+function viewJob(id){
+ const j=[...myJobs,...SEED_JOBS].find(x=>x.id===id)||SEED_JOBS[0];
+ return `<div class="wrap">
+ <div class="page-hero"><a href="#/jobs" class="meta">← Back to job board</a></div>
+ <div class="two-col">
+  <article class="card">
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${j.sample?'<span class="tag grey">Sample job</span>':'<span class="tag green">Your job</span>'}<span class="tag">${j.trade}</span><span class="tag grey">${j.bids||0} bids so far</span></div>
+   <h1 style="font-size:30px">${esc(j.title)}</h1>
+   <div class="meta" style="margin:8px 0 16px">${j.city}, ${j.state} · Customer phone verified</div>
+   <p style="color:#39404b">${esc(j.desc)}</p>
+   <h3 style="margin:24px 0 4px">Customer budget split</h3>
+   <div class="split"><div><span>Labour</span><b>${naira(j.labour)}</b></div><div><span>Materials</span><b>${naira(j.materials)}</b></div><div><span>Transport</span><b>${naira(j.transport)}</b></div></div>
+   ${meter(j.labour+j.materials+j.transport,j.trade)}
+   <div class="notice">Payment is held by HandYard until the customer releases the completion code. If the customer neither releases nor disputes within 72 hours after you mark the job done, HandYard auto-releases your money.</div>
+  </article>
+  <aside class="card">
+   <h3>Place your bid</h3>
+   <p class="meta" style="margin-top:6px">Split your quote so the customer trusts it. TalkAm voice bids are welcome.</p>
+   <form onsubmit="placeBid(event,${j.id})">
+    <label>Labour (₦)</label><input name="labour" type="number" min="0" required value="${j.labour}">
+    <label>Materials (₦)</label><input name="materials" type="number" min="0" required value="${j.materials}">
+    <label>Transport (₦)</label><input name="transport" type="number" min="0" required value="${j.transport}">
+    <label>Your message</label><textarea name="msg" rows="3" placeholder="I can start tomorrow morning. My work carries the 30-day No-Story Warranty."></textarea>
+    <div id="bidSummary" class="notice green"></div>
+    <button class="btn" style="width:100%;justify-content:center" type="submit">Send bid</button>
+    <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" type="button" onclick="talkAm()">🎙 Bid with TalkAm voice</button>
+   </form>
+  </aside>
+ </div></div>`;
+}
+function placeBid(e,id){
+ e.preventDefault();
+ const f=new FormData(e.target);
+ const total=+f.get("labour")+ +f.get("materials")+ +f.get("transport");
+ const payout=total-Math.round(total*.05)-Math.round(total*.015);
+ toast(`Bid sent at ${naira(total)}. Your payout after 5% commission and payment charges would be about ${naira(payout)}. Prototype demo.`);
+ location.hash="#/jobs";
+}
+function viewPost(){
+ return `<div class="wrap"><div class="two-col">
+ <div>
+  <div class="page-hero"><span class="tag">Post a job</span><h1 style="margin-top:12px">Tell the yard what you need</h1><p>Workers near you will bid with labour, materials and transport split. You compare with the Fair Price Meter, pick your hand, and pay into hold. Prototype demo, no real money moves.</p></div>
+  <form class="card" onsubmit="submitJob(event)" style="margin-top:20px">
+   <label>Job title</label><input name="title" required placeholder="Fix my leaking bathroom tap">
+   <label>Trade</label><select name="trade">${TRADES.map(t=>`<option>${t}</option>`).join("")}</select>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div><label>State</label><select name="state">${STATES.map(s=>`<option ${s==="Lagos"?"selected":""}>${s}</option>`).join("")}</select></div>
+    <div><label>City or area</label><input name="city" required placeholder="Ikeja"></div>
+   </div>
+   <label>Describe the job</label><textarea name="desc" rows="4" required placeholder="What is wrong, when do you need it done, anything the worker should bring?"></textarea>
+   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+    <div><label>Labour budget (₦)</label><input name="labour" type="number" min="0" required value="15000"></div>
+    <div><label>Materials (₦)</label><input name="materials" type="number" min="0" required value="5000"></div>
+    <div><label>Transport (₦)</label><input name="transport" type="number" min="0" required value="2000"></div>
+   </div>
+   <button class="btn" style="margin-top:22px" type="submit">Post job to the yard</button>
+   <button class="btn ghost" style="margin-top:22px" type="button" onclick="talkAm()">🎙 Post with TalkAm voice</button>
+  </form>
+ </div>
+ <aside style="margin-top:110px" class="card">
+  <h3>TalkAm voice posting</h3>
+  <p class="meta" style="margin:8px 0 14px">Not comfortable typing long English? Record your job in Pidgin, Yoruba, Igbo, Hausa or English and HandYard turns it into a clear job post.</p>
+  <button class="btn dark" onclick="talkAm()">🎙 Record with TalkAm</button>
+  <div class="notice green">Your phone number stays private until you hire. Every customer and worker on HandYard is phone verified.</div>
+  <h3 style="margin-top:18px">No customer service fee</h3>
+  <p class="meta">You pay the agreed job amount only. The 5% commission and payment-company charges come from the worker payout, never added to your bill.</p>
+ </aside>
+ </div></div>`;
+}
+function submitJob(e){
+ e.preventDefault();
+ const f=new FormData(e.target);
+ const job={id:Date.now(),title:f.get("title"),trade:f.get("trade"),state:f.get("state"),city:f.get("city"),desc:f.get("desc"),labour:+f.get("labour"),materials:+f.get("materials"),transport:+f.get("transport"),budget:+f.get("labour")+ +f.get("materials")+ +f.get("transport"),bids:0,sample:false};
+ myJobs.unshift(job);store.set("jobs",myJobs);
+ toast("Job posted to the yard. Workers can now bid.");
+ location.hash="#/jobs";
+}
+function pageHero(tag,title,sub){return `<div class="page-hero"><span class="tag">${tag}</span><h1 style="margin-top:12px">${title}</h1><p>${sub}</p></div>`}
+function viewHow(){
+ return `<div class="wrap">${pageHero("How it works","From problem to done, with proof at every step","Two ways to hire, one protected payment flow. Browse and book a service, or post a job and compare bids.")}
+ <section class="section"><div class="steps">
+  ${[["1","Find or post","Search workers by trade and state, or post your job with TalkAm voice in Pidgin, Yoruba, Igbo, Hausa or English."],
+     ["2","Compare fair quotes","Every quote splits labour, materials and transport. The Fair Price Meter labels each one below typical, fair, or above typical."],
+     ["3","Pay into hold","You pay through HandYard and the money is held, not handed over. No customer service fee is added to your bill."],
+     ["4","Arrival check-in","The worker checks in on arrival and you confirm. Materials receipts and leftovers are recorded during the job."],
+     ["5","Release the code","When the job is truly done, you release the completion code and the held money goes to the worker, minus 5% commission and payment-company charges."],
+     ["6","72-hour safety net","If you neither release the code nor open a dispute within 72 hours after the worker marks the job done, HandYard auto-releases the money. The 30-day No-Story Warranty then begins."]]
+   .map(s=>`<article class="card hover"><div class="step-num">${s[0]}</div><h3 style="margin-bottom:7px">${s[1]}</h3><p style="color:var(--muted);font-size:14.5px">${s[2]}</p></article>`).join("")}
+ </div></section>
+ <section class="section"><div class="grid3">
+  ${feature("shield","Phone verified, everyone","Every worker and every client verifies their account with their phone number before using HandYard.")}
+  ${feature("wallet","Workers keep 95%","Commission is 5% with no lead fee. Payment-company charges also come from the worker payout, clearly shown before any job starts.")}
+  ${feature("clock","Available now","Urgent job? Filter for workers who can come today, near you.")}
+ </div></section></div>`;
+}
+const BADGE_STEPS=[
+["Phone-verified account","Basic account verification for every worker and client. This alone does not earn the badge."],
+["NIN identity check","Your identity is checked against your NIN. HandYard never stores the NIN value."],
+["Payout bank name matches identity","The bank account that receives your money must carry your verified name."],
+["Proof of past work reviewed","At least 5 past jobs with before and after evidence, reviewed by HandYard."],
+["Two customer references confirmed","Two past customers confirm your work from their own phones."],
+["Skill proof","Trade certificate, master or employer attestation, or a practical skill check."],
+["Work area confirmed","Your home base and the areas you cover are confirmed."],
+["3 completed HandYard jobs","Badge activates after 3 completed HandYard jobs at 4.5 average or higher, with no unresolved dispute."]
+];
+function viewBecome(){
+ const done=BADGE_STEPS.filter((_,i)=>badge[i]).length;
+ return `<div class="wrap"><div class="two-col">
+ <div>${pageHero("Become a worker","Your skill. Your yard. Steady work.","Join free with phone verification, list your services, and bid on jobs in your area. Keep 95% of every job before payment-company charges. No lead fees, ever.")}
+  <form class="card" onsubmit="event.preventDefault();toast('Worker account created in prototype. Phone verification code sent.');location.hash='#/explore'" style="margin-top:20px">
+   <h3>Create your worker account</h3>
+   <label>Full name</label><input required placeholder="Your name">
+   <label>Phone number (verification required)</label><input required placeholder="0803 000 0000" inputmode="tel">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div><label>Trade</label><select>${TRADES.map(t=>`<option>${t}</option>`).join("")}</select></div>
+    <div><label>State</label><select>${STATES.map(s=>`<option>${s}</option>`).join("")}</select></div>
+   </div>
+   <label>Your starting price (₦)</label><input type="number" min="0" value="15000">
+   <label>About your work</label><textarea rows="3" placeholder="Years of experience, what you do best, areas you cover."></textarea>
+   <button class="btn" style="margin-top:20px" type="submit">Join HandYard free</button>
+   <button class="btn ghost" style="margin-top:20px" type="button" onclick="talkAm()">🎙 Join with TalkAm voice</button>
+  </form>
+ </div>
+ <aside class="card" style="margin-top:110px">
+  <span class="tag dark">✓ HandYard Trusted</span>
+  <h3 style="margin:14px 0 6px;font-size:21px">The badge is earned, not bought</h3>
+  <p class="meta">Phone verification lets you work. The Trusted badge means HandYard has checked you properly and customers can hire you with full confidence. Tick each step as you complete it in this prototype.</p>
+  <div class="progress"><i style="width:${done/BADGE_STEPS.length*100}%"></i></div>
+  <p class="meta"><b style="color:var(--ink)">${done} of ${BADGE_STEPS.length}</b> steps complete ${done===BADGE_STEPS.length?"· Badge approved in prototype":done>=5?"· Pending review":""}</p>
+  ${BADGE_STEPS.map((s,i)=>`<label class="check-item" style="margin:0;cursor:pointer"><input type="checkbox" ${badge[i]?"checked":""} onchange="badge[${i}]=this.checked;store.set('badge',badge);render()"><span><b>${s[0]}</b><br><span class="meta" style="font-weight:600">${s[1]}</span></span></label>`).join("")}
+  <div class="notice" style="margin-bottom:0">Serious unresolved disputes can suspend or remove the badge. Trust is kept by good work.</div>
+ </aside>
+ </div></div>`;
+}
+function viewPricing(){
+ const job=100000,comm=5000,charges=1500;
+ return `<div class="wrap">${pageHero("Pricing and fees","Simple money. No surprises.","Customers pay the agreed job amount only. Workers keep 95% before payment-company charges. No lead fees, no customer service fee.")}
+ <section class="section"><div class="two-col">
+  <div>
+   <table><tr><th>Who</th><th>What they pay</th></tr>
+   <tr><td><b>Customer</b></td><td>The agreed job amount. Nothing added.</td></tr>
+   <tr><td><b>Worker</b></td><td>5% HandYard commission plus payment-company charges, both taken from the payout.</td></tr>
+   <tr><td><b>Joining</b></td><td>Free for workers and customers. Phone verification required.</td></tr>
+   <tr><td><b>Lead fees</b></td><td>None. Workers never pay to receive a job.</td></tr></table>
+   <div class="notice green">Payout formula: job amount minus 5% commission minus payment-company charges equals worker payout.</div>
+  </div>
+  <aside class="card">
+   <h3>Example: a ${naira(job)} job</h3>
+   <div class="check-item"><span style="flex:1">Customer pays into hold</span><b>${naira(job)}</b></div>
+   <div class="check-item"><span style="flex:1">HandYard commission at 5%</span><b>− ${naira(comm)}</b></div>
+   <div class="check-item"><span style="flex:1">Payment-company charges (example)</span><b>− ${naira(charges)}</b></div>
+   <div class="check-item" style="border:0"><span style="flex:1"><b>Worker receives</b></span><b class="price">${naira(job-comm-charges)}</b></div>
+   <p class="meta">Prototype example. Actual payment-company charges are shown before a job starts.</p>
+  </aside>
+ </div></section></div>`;
+}
+function viewTrust(){
+ return `<div class="wrap">${pageHero("Trust and Safety","Trust you can check, not just claim","Phone verification for everyone, an earned Trusted badge for workers, held money, and proof at every step.")}
+ <section class="section"><div class="grid3">
+  ${feature("shield","Phone verification for all","Every worker and every client verifies their account with their phone number. That is basic account verification.")}
+  ${feature("camera","HandYard Trusted badge","NIN identity check with the value never stored, bank name matching identity, 5 or more past jobs reviewed, two confirmed references, skill proof, confirmed work area, then 3 completed HandYard jobs at 4.5 or higher.")}
+  ${feature("wallet","Held money","Customer money is held by HandYard and released only by the completion code, a dispute outcome, or the 72-hour auto-release rule.")}
+  ${feature("pin","Arrival check-in","Worker checks in, customer confirms. Both sides have a record of who arrived and when.")}
+  ${feature("receipt","Materials honesty","Receipts are uploaded and leftover materials recorded, so materials money is never a mystery.")}
+  ${feature("scale","Fair Price Meter","Typical local price ranges on every service, quote and job, labelled below typical, fair, or above typical.")}
+ </div></section>
+ <section class="section"><article class="card prose">
+  <h3>Workers without the badge</h3><p>A phone-verified worker without the Trusted badge can still list and take jobs. The badge is a higher trust level, clearly displayed, so customers can choose with open eyes.</p>
+  <h3>When something goes wrong</h3><p>Either side can open a case in the Dispute Centre with photos and chat context. HandYard reviews and can release to the worker, refund the customer, or settle partially.</p>
+  <a class="btn" href="#/disputes">Open Dispute Centre</a>
+ </article></section></div>`;
+}
+function viewDisputes(){
+ return `<div class="wrap"><div class="two-col">
+ <div>${pageHero("Dispute Centre","When the code will not come, we step in","Workers can report clients who refuse to release the completion code after the work is done, including personal disagreements. Customers can report unfinished or poor work too.")}
+  <form class="card" onsubmit="submitDispute(event)" style="margin-top:20px">
+   <h3>Open a case</h3>
+   <label>I am the</label><select name="side"><option>Worker</option><option>Customer</option></select>
+   <label>Job</label><input name="job" required placeholder="Kitchen sink repair in Yaba">
+   <label>What happened?</label><textarea name="detail" rows="4" required placeholder="The work is done and photos are attached, but the client refuses to release the code after a disagreement."></textarea>
+   <label>Evidence</label><input type="file" multiple>
+   <p class="meta" style="margin-top:6px">Before and after photos and chat context help HandYard decide fast. Prototype demo, files are not uploaded.</p>
+   <button class="btn" style="margin-top:18px" type="submit">Submit for review</button>
+  </form>
+ </div>
+ <aside style="margin-top:110px">
+  <article class="card"><h3>How review works</h3>
+   <div class="check-item"><span class="step-num" style="margin:0">1</span><p><b>Evidence in.</b> Both sides share photos, receipts and chat context.</p></div>
+   <div class="check-item"><span class="step-num" style="margin:0">2</span><p><b>HandYard reviews.</b> The job record, check-in and warranty history are checked.</p></div>
+   <div class="check-item" style="border:0"><span class="step-num" style="margin:0">3</span><p><b>Fair outcome.</b> Release to the worker, refund to the customer, or a partial settlement.</p></div>
+  </article>
+  <article class="card" style="margin-top:18px"><h3>Your cases</h3>
+   ${disputes.length?disputes.map(d=>`<div class="check-item"><div style="flex:1"><b>${esc(d.job)}</b><br><span class="meta">${d.side} · ${d.when}</span></div><span class="status dispute">${d.status}</span></div>`).join(""):'<p class="meta" style="margin-top:8px">No cases yet. Good work keeps it that way.</p>'}
+  </article>
+ </aside>
+ </div></div>`;
+}
+function submitDispute(e){
+ e.preventDefault();const f=new FormData(e.target);
+ disputes.unshift({job:f.get("job"),side:f.get("side"),status:"Under review",when:new Date().toLocaleDateString("en-NG")});
+ store.set("disputes",disputes);toast("Case submitted. HandYard review has started in this prototype.");render();
+}
+function viewWarranty(){
+ return `<div class="wrap"><div class="two-col">
+ <div>${pageHero("No-Story Warranty","Same fault within 30 days? Free fix. No stories.","Every completed HandYard job carries a 30-day warranty. If the same fault returns, the worker comes back and fixes it free.")}
+  <form class="card" onsubmit="event.preventDefault();toast('Warranty claim sent to your worker in this prototype.');location.hash='#/orders'" style="margin-top:20px">
+   <h3>Make a warranty claim</h3>
+   <label>Completed job</label><input required placeholder="AC repair completed on 2 December">
+   <label>What fault returned?</label><textarea rows="3" required placeholder="The AC stopped cooling again, same as before."></textarea>
+   <label>Photo of the fault</label><input type="file">
+   <button class="btn" style="margin-top:18px" type="submit">Send warranty claim</button>
+  </form>
+ </div>
+ <aside class="card" style="margin-top:110px"><h3>How it works</h3>
+  <p class="meta" style="margin:10px 0">The warranty starts the day the completion code is released and runs for 30 days on the same fault. New faults are new jobs, priced fairly with the Fair Price Meter.</p>
+  <div class="notice green" style="margin-bottom:0">Workers who honour warranty claims protect their rating and their HandYard Trusted badge.</div>
+ </aside>
+ </div></div>`;
+}
+function viewEstate(){
+ return `<div class="wrap">${pageHero("Estate and Landlord Plan","One plan keeps the whole compound running","Monthly generator, plumbing and electrical checks for estates, compounds and landlords, with priority emergency callouts.")}
+ <section class="section"><div class="grid3">
+  ${[["Compound",45000,"Monthly generator and plumbing checks","Priority callouts within 24 hours","One compound up to 8 flats"],
+     ["Estate",120000,"Monthly generator, plumbing and electrical checks","Priority emergency callouts same day","Up to 40 flats, dedicated lead worker"],
+     ["Portfolio",250000,"Checks across multiple properties","Priority emergencies, monthly report","Landlords with several buildings"]]
+   .map(p=>`<article class="card hover"><span class="tag">${p[0]}</span><div class="price" style="font-size:32px;margin:14px 0 2px">${naira(p[1])}<span class="meta" style="font-size:14px"> / month</span></div>
+   <div class="check-item"><span>✓ ${p[2]}</span></div><div class="check-item"><span>✓ ${p[3]}</span></div><div class="check-item" style="border:0"><span>✓ ${p[4]}</span></div>
+   <button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="startEstate('${p[0]}',${p[1]})">Start ${p[0]} plan</button></article>`).join("")}
+ </div>
+ ${estate?`<div class="notice green">Your ${estate.plan} plan is active in this prototype at ${naira(estate.price)} per month. Next generator check is scheduled. Prototype demo, no real payment taken.</div>`:'<div class="notice">Prototype demo. Starting a plan here takes no real payment.</div>'}
+ </section></div>`;
+}
+function startEstate(plan,price){estate={plan,price};store.set("estate",estate);toast(plan+" plan started in prototype. First check scheduled.");render()}
+function orderCard(o){
+ const payout=o.amount-Math.round(o.amount*.05)-Math.round(o.amount*.015);
+ const actions={
+  "awaiting payment":`<button class="btn small" onclick="orderStep(${o.id},'held')">Pay ${naira(o.amount)} into hold</button>`,
+  "held":`<button class="btn small" onclick="orderStep(${o.id},'arrived')">Worker arrival check-in</button>`,
+  "arrived":`<button class="btn small" onclick="orderStep(${o.id},'in progress')">Customer confirms arrival</button>`,
+  "in progress":`<button class="btn small" onclick="orderStep(${o.id},'done')">Mark job done</button> <button class="btn ghost small" onclick="toast('Materials receipt uploaded. Leftovers recorded. Prototype demo.')">Upload materials receipt</button>`,
+  "done":`<button class="btn small" onclick="orderStep(${o.id},'released')">Release completion code ${o.code}</button> <a class="btn ghost small" href="#/disputes">Open dispute</a>`,
+  "released":`<a class="btn ghost small" href="#/warranty">30-day warranty active</a>`
+ }[o.status]||"";
+ const statusClass=o.status==="released"?"done":o.status==="held"||o.status==="done"?"held":"";
+ return `<article class="card" style="margin-bottom:16px">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${esc(o.title)}</h3><div class="meta">Worker: ${esc(o.worker)} · Started ${o.created} · Prototype order</div></div><span class="status ${statusClass}">${o.status}</span></div>
+  <div class="split"><div><span>Job amount</span><b>${naira(o.amount)}</b></div><div><span>Commission 5%</span><b>− ${naira(Math.round(o.amount*.05))}</b></div><div><span>Worker payout</span><b>${naira(payout)}</b></div></div>
+  <p class="meta">Payout is after 5% commission and estimated payment-company charges. Completion code: <b style="color:var(--ink)">${o.code}</b>. ${o.status==="done"?"72-hour auto-release countdown is running. Release the code or open a dispute before it ends.":""}</p>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">${actions}</div>
+ </article>`;
+}
+function orderStep(id,status){
+ const o=orders.find(x=>x.id===id);if(!o)return;o.status=status;store.set("orders",orders);
+ const msgs={held:"Paid into hold. Money is secured, prototype demo.",arrived:"Worker checked in on arrival.", "in progress":"Arrival confirmed. Job in progress.",done:"Marked done. 72-hour auto-release countdown started.",released:"Code released. Worker payout sent in prototype. Warranty started."};
+ toast(msgs[status]||"Order updated");render();
+}
+function viewOrders(){
+ return `<div class="wrap">${pageHero("My orders","Your jobs, money and warranty in one place","Pay into hold, confirm arrival, release the completion code, and track the 72-hour auto-release and 30-day warranty. Prototype demo, no real money moves.")}
+ <section class="section"><div class="kpi">
+  <div class="card"><b>${orders.length}</b><span>Total orders</span></div>
+  <div class="card"><b>${orders.filter(o=>o.status==="held"||o.status==="done").length}</b><span>Money in hold</span></div>
+  <div class="card"><b>${orders.filter(o=>o.status==="released").length}</b><span>Completed</span></div>
+  <div class="card"><b>${ogas.length}</b><span>Saved My Ogas</span></div>
+ </div>
+ ${orders.length?orders.map(orderCard).join(""):`<div class="card empty"><h3>No orders yet</h3><p>Hire a worker or post a job to see the full protected flow here.</p><br><a class="btn" href="#/explore">Explore workers</a> <a class="btn ghost" href="#/post">Post a job</a></div>`}
+ </section></div>`;
+}
+function viewMessages(){
+ return `<div class="wrap"><div class="two-col">
+ <div>${pageHero("Messages","Talk it through before you hire","Quotes, photos and voice notes stay inside HandYard, where the job record protects both sides.")}
+  <article class="card" style="margin-top:20px">
+   <div class="worker-top" style="margin-bottom:16px"><div class="avatar" style="background:#ff6a00">TB</div><div><h3>Tunde Bakare</h3><div class="meta">Plumbing · Ikeja, Lagos · Sample chat</div></div></div>
+   <div class="msg-thread" id="thread">${messages.map(m=>`<div class="bubble ${m.me?"me":""}">${esc(m.text)}<small>${m.me?"You":esc(m.from)} · ${esc(m.when)}</small></div>`).join("")}</div>
+   <form onsubmit="sendMsg(event)" style="display:flex;gap:10px;margin-top:16px">
+    <input name="text" placeholder="Type a message..." required>
+    <button class="btn" type="submit">Send</button>
+    <button class="btn ghost" type="button" onclick="talkAm()">🎙</button>
+   </form>
+  </article>
+ </div>
+ <aside class="card" style="margin-top:110px"><h3>Stay protected</h3><p class="meta" style="margin-top:8px">Keep payment inside HandYard. Money paid outside the platform has no hold, no completion code and no warranty.</p>
+ <div class="notice" style="margin-bottom:0">Never share your completion code before the job is truly done.</div></aside>
+ </div></div>`;
+}
+function sendMsg(e){
+ e.preventDefault();const f=new FormData(e.target);
+ messages.push({from:"You",text:f.get("text"),me:true,when:"Now"});
+ store.set("messages",messages);render();
+ setTimeout(()=>{messages.push({from:"Tunde Bakare",text:"Noted, thank you. I will bring the materials receipt and we record leftovers together at the end.",me:false,when:"Now"});store.set("messages",messages);if(location.hash.startsWith("#/messages"))render()},900);
+}
+function viewOgas(){
+ const list=WORKERS.filter(w=>ogas.includes(w.id));
+ return `<div class="wrap">${pageHero("My Ogas","Your trusted hands, saved","Rebook the workers who did you well, in one tap. No searching, no stories.")}
+ <section class="section">${list.length?`<div class="grid">${list.map(workerCard).join("")}</div>`:`<div class="card empty"><h3>No Ogas saved yet</h3><p>Tap My Ogas on any worker to save them here for one-tap rebooking.</p><br><a class="btn" href="#/explore">Find workers</a></div>`}</section></div>`;
+}
+function viewHelp(){
+ const faqs=[
+ ["How does held money work?","You pay through HandYard and the money is held, not handed to the worker. When the job is done you release the completion code and the worker is paid, minus 5% commission and payment-company charges."],
+ ["What if the customer refuses to release the code?","The worker opens a case in the Dispute Centre with before and after photos and chat context. If the customer neither releases nor disputes within 72 hours after the job is marked done, HandYard auto-releases the money."],
+ ["What does phone verification mean?","Every worker and every client verifies their account with their phone number. That is basic account verification. The HandYard Trusted badge is a higher, earned level."],
+ ["How does a worker earn the Trusted badge?","NIN identity check with the value never stored, payout bank name matching identity, proof of 5 or more past jobs reviewed, two confirmed references, skill proof, confirmed work area, then 3 completed HandYard jobs at 4.5 average or higher with no unresolved dispute."],
+ ["What is the Fair Price Meter?","It shows the typical price range for that kind of job in your state and labels every quote below typical, fair, or above typical. Ranges in this prototype are estimates."],
+ ["What is TalkAm?","Voice posting and voice quotes in Pidgin, Yoruba, Igbo, Hausa or English, for people who prefer talking to typing long English."],
+ ["What does the No-Story Warranty cover?","If the same fault returns within 30 days of completion, the worker returns and fixes it free."],
+ ["What does HandYard charge?","Customers pay the agreed job amount only, with no service fee added. Workers pay 5% commission plus payment-company charges from their payout. There are no lead fees."]];
+ return `<div class="wrap">${pageHero("Help Centre","Answers, straight and clear","Everything about held money, the completion code, the Trusted badge and the warranty.")}
+ <section class="section faq">${faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
+ <div class="notice green">Still stuck? <a href="#/contact" style="color:var(--orange);font-weight:800;text-decoration:underline">Contact HandYard support</a>.</div>
+ </section></div>`;
+}
+function prosePage(tag,title,sub,body){
+ return `<div class="wrap">${pageHero(tag,title,sub)}<section class="section"><article class="card prose">${body}</article></section></div>`;
+}
+function viewAbout(){return prosePage("About","Nigeria's yard for trusted hands","HandYard connects customers with hand workers in every trade and every state, with money held until the job is done.",`
+ <h3>Why HandYard exists</h3><p>Finding a reliable plumber, tailor, mechanic or caterer in Nigeria still runs on who you know. When the work goes wrong, there is no record, no held money and no warranty. HandYard fixes that with phone verification for everyone, an earned Trusted badge, split quotes, the Fair Price Meter, TalkAm voice posting and the 30-day No-Story Warranty.</p>
+ <h3>What we believe</h3><ul><li>Hand work is real work and deserves steady income and respect.</li><li>Trust should be checked with proof, not claimed with words.</li><li>Prices should be fair and visible before work starts.</li><li>Language should never lock anybody out of earning.</li></ul>
+ <h3>Prototype note</h3><p>This site is a working prototype. Sample workers and jobs are labelled Sample, and no real money moves here yet.</p>`)}
+function viewContact(){return `<div class="wrap"><div class="two-col">
+ <div>${pageHero("Contact","Talk to the yard","Questions about a job, a dispute or the Trusted badge? Send a message.")}
+ <form class="card" onsubmit="event.preventDefault();toast('Message sent in prototype. We reply within one working day.')" style="margin-top:20px">
+  <label>Your name</label><input required>
+  <label>Phone number</label><input required inputmode="tel">
+  <label>Topic</label><select><option>Job help</option><option>Dispute</option><option>Trusted badge</option><option>Estate plan</option><option>Other</option></select>
+  <label>Message</label><textarea rows="4" required></textarea>
+  <button class="btn" style="margin-top:18px" type="submit">Send message</button>
+ </form></div>
+ <aside class="card" style="margin-top:110px"><h3>Support hours</h3><p class="meta" style="margin-top:8px">Monday to Saturday, 8am to 8pm WAT. Disputes and warranty claims are reviewed in order of urgency.</p>
+ <div class="notice green" style="margin-bottom:0">For an active job problem, open a case in the Dispute Centre so the job record is attached.</div></aside>
+ </div></div>`}
+function viewTerms(){return prosePage("Legal","Terms of Service","The rules of the yard, in plain language. Prototype draft for review.",`
+ <h3>Accounts</h3><p>Every worker and client must verify their account with a phone number. You are responsible for activity on your account and for keeping your completion code private until the job is done.</p>
+ <h3>Jobs and payment</h3><p>Customers pay through HandYard. Funds are held until the customer releases the completion code, a dispute is decided, or 72 hours pass after the worker marks the job done without a release or dispute, in which case funds auto-release. Workers pay 5% commission plus payment-company charges from their payout. Customers pay no service fee.</p>
+ <h3>Quotes</h3><p>Quotes must split labour, materials and transport. Materials receipts must be uploaded and leftover materials recorded.</p>
+ <h3>Warranty</h3><p>Completed jobs carry a 30-day No-Story Warranty on the same fault. Workers must return and fix covered faults free.</p>
+ <h3>Conduct</h3><p>Fraud, stolen portfolio photos, off-platform payment pressure and abuse can lead to badge removal and account suspension.</p>`)}
+function viewPrivacy(){return prosePage("Legal","Privacy Policy","What HandYard collects and why. Prototype draft for review.",`
+ <h3>What we collect</h3><p>Phone number for verification, profile and trade details, job records, messages, receipts and before and after photos from completed jobs.</p>
+ <h3>NIN checks</h3><p>Trusted badge identity checks verify against the NIN without HandYard storing the NIN value.</p>
+ <h3>Phone numbers</h3><p>Your number stays private until a hire is confirmed. TalkAm voice notes are used to create job posts and quotes.</p>
+ <h3>Your choices</h3><p>You can update your profile, remove saved workers and request account deletion from Settings.</p>`)}
+function viewRefunds(){return prosePage("Legal","Refunds and Cancellation","Fair rules for changed plans. Prototype draft for review.",`
+ <h3>Before work starts</h3><p>If a job is cancelled before the worker travels, held money returns to the customer in full.</p>
+ <h3>After arrival</h3><p>If the customer cancels after the worker arrives, transport and any agreed callout amount may be paid to the worker from the held funds, with the balance refunded.</p>
+ <h3>Work not done or done poorly</h3><p>Open a dispute with evidence. HandYard can refund the customer, release to the worker, or settle partially based on the job record.</p>
+ <h3>Warranty fixes</h3><p>Covered warranty repairs within 30 days are free and are not refund events.</p>`)}
+function viewGuidelines(){return prosePage("Community","Community Guidelines","How the yard stays respectful and safe.",`
+ <h3>Be real</h3><p>Use your real name, real phone number and your own work photos. Verified portfolios come from completed HandYard jobs only.</p>
+ <h3>Price fairly</h3><p>Split every quote into labour, materials and transport. The Fair Price Meter keeps everybody honest.</p>
+ <h3>Keep it on HandYard</h3><p>Payment outside the platform has no hold, no completion code, no dispute cover and no warranty.</p>
+ <h3>Respect both sides</h3><p>Personal disagreements never justify withholding a completion code for finished work. Use the Dispute Centre and let evidence speak.</p>`)}
+function viewAuth(mode){
+ const signup=mode==="signup";
+ return `<div class="wrap"><div style="max-width:520px;margin:0 auto">
+ ${pageHero(signup?"Sign up":"Sign in",signup?"Join the yard":"Welcome back","Phone verification is required for every worker and client account. Prototype demo, no real account is created.")}
+ <form class="card" onsubmit="event.preventDefault();toast('${signup?"Account created. Verification code sent to your phone.":"Signed in. Welcome back to the yard."}');location.hash='#/orders'" style="margin-top:20px">
+  ${signup?'<label>Full name</label><input required placeholder="Your name"><label>I am joining as</label><select><option>Customer</option><option>Hand worker</option><option>Both</option></select>':""}
+  <label>Phone number</label><input required inputmode="tel" placeholder="0803 000 0000">
+  <label>Password</label><input required type="password" placeholder="Your password">
+  <button class="btn" style="width:100%;justify-content:center;margin-top:22px" type="submit">${signup?"Create account and verify phone":"Sign in"}</button>
+  <p class="meta" style="text-align:center;margin-top:16px">${signup?'Already have an account? <a href="#/signin" style="color:var(--orange);font-weight:800">Sign in</a>':'New to HandYard? <a href="#/signup" style="color:var(--orange);font-weight:800">Create account</a>'}</p>
+ </form></div></div>`;
+}
+function viewSettings(){
+ return `<div class="wrap"><div style="max-width:720px">
+ ${pageHero("Settings","Your account, your control","Profile, phone verification, notifications and payout details.")}
+ <form class="card" onsubmit="event.preventDefault();toast('Settings saved in prototype.')" style="margin-top:20px">
+  <label>Full name</label><input value="Abraham Adebisi">
+  <label>Phone number</label><input value="0803 000 0000"><p class="meta" style="margin-top:6px"><span class="tag green">Phone verified</span></p>
+  <label>State</label><select>${STATES.map(s=>`<option ${s==="Osun"?"selected":""}>${s}</option>`).join("")}</select>
+  <label>TalkAm language</label><select><option>Pidgin</option><option>English</option><option>Yoruba</option><option>Igbo</option><option>Hausa</option></select>
+  <label>Payout bank account name</label><input placeholder="Must match verified identity for the Trusted badge">
+  <label class="check-item" style="cursor:pointer"><input type="checkbox" checked><span><b>Job alerts</b><br><span class="meta">New bids, messages and warranty claims</span></span></label>
+  <label class="check-item" style="cursor:pointer"><input type="checkbox" checked><span><b>Available now</b><br><span class="meta">Show me for urgent jobs today</span></span></label>
+  <button class="btn" style="margin-top:18px" type="submit">Save settings</button>
+ </form></div></div>`;
+}
+const MENU=[
+ ["Marketplace",[["Explore services","#/explore"],["Job board","#/jobs",()=>SEED_JOBS.length+myJobs.length],["Post a job","#/post"],["Become a worker","#/become"],["Estate and Landlord Plan","#/estate"]]],
+ ["Your HandYard",[["My orders","#/orders",()=>orders.length||""],["Messages","#/messages"],["My Ogas","#/ogas",()=>ogas.length||""],["Settings","#/settings"],["Sign in","#/signin"],["Sign up","#/signup"]]],
+ ["Trust and support",[["How it works","#/how"],["Trust and Safety","#/trust"],["Dispute Centre","#/disputes",()=>disputes.length||""],["No-Story Warranty","#/warranty"],["Pricing and Fees","#/pricing"],["Help Centre","#/help"]]],
+ ["Company and legal",[["About","#/about"],["Contact","#/contact"],["Terms of Service","#/terms"],["Privacy Policy","#/privacy"],["Refunds and Cancellation","#/refunds"],["Community Guidelines","#/guidelines"]]]
+];
+function buildMenu(){
+ document.getElementById("dropdown").innerHTML=`<div class="dd-grid">${MENU.map((g,gi)=>`
+  <div class="dd-group" id="ddg${gi}">
+   <h4>${g[0]}</h4>
+   <button class="dd-acc-head" onclick="toggleAcc(${gi})">${g[0]}<span class="chev">▾</span></button>
+   <div class="dd-links">${g[1].map(l=>`<a href="${l[1]}">${l[0]}${l[2]&&l[2]()?`<span class="badge-count">${l[2]()}</span>`:""}</a>`).join("")}</div>
+  </div>`).join("")}</div>`;
+}
+function toggleAcc(i){
+ document.querySelectorAll(".dd-group").forEach((g,gi)=>{if(gi!==i)g.classList.remove("open")});
+ document.getElementById("ddg"+i).classList.toggle("open");
+}
+const menuBtn=document.getElementById("menuBtn"),dropdown=document.getElementById("dropdown");
+function closeMenu(){dropdown.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}
+menuBtn.addEventListener("click",e=>{
+ e.stopPropagation();buildMenu();
+ const open=dropdown.classList.toggle("open");
+ menuBtn.setAttribute("aria-expanded",open);
+});
+document.addEventListener("click",e=>{if(!dropdown.contains(e.target))closeMenu()});
+dropdown.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+function route(){
+ const raw=(location.hash||"#/home").slice(2);
+ const [path,qs]=raw.split("?");
+ const parts=path.split("/").filter(Boolean);
+ return {name:parts[0]||"home",arg:parts[1],params:new URLSearchParams(qs||"")};
+}
+function render(){
+ const r=route();
+ const views={home:()=>viewHome(),explore:()=>viewExplore(r.params),worker:()=>viewWorker(+r.arg),service:()=>viewWorker(+r.arg),jobs:()=>viewJobs(),job:()=>viewJob(+r.arg),post:()=>viewPost(),how:()=>viewHow(),become:()=>viewBecome(),pricing:()=>viewPricing(),trust:()=>viewTrust(),disputes:()=>viewDisputes(),warranty:()=>viewWarranty(),estate:()=>viewEstate(),orders:()=>viewOrders(),messages:()=>viewMessages(),ogas:()=>viewOgas(),help:()=>viewHelp(),about:()=>viewAbout(),contact:()=>viewContact(),terms:()=>viewTerms(),privacy:()=>viewPrivacy(),refunds:()=>viewRefunds(),guidelines:()=>viewGuidelines(),signin:()=>viewAuth("signin"),signup:()=>viewAuth("signup"),settings:()=>viewSettings()};
+ app.innerHTML=(views[r.name]||views.home)();
+ document.querySelectorAll("#bottomBar a").forEach(a=>a.classList.toggle("active",a.dataset.route===r.name));
+ const bidBox=document.getElementById("bidSummary");
+ if(bidBox){
+  const form=bidBox.closest("form");
+  const update=()=>{const f=new FormData(form);const total=+f.get("labour")+ +f.get("materials")+ +f.get("transport");const payout=total-Math.round(total*.05)-Math.round(total*.015);bidBox.innerHTML=`Total bid <b>${naira(total)}</b>. Your payout after 5% commission and payment charges: about <b>${naira(payout)}</b>.`};
+  form.addEventListener("input",update);update();
+ }
+ window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",()=>{closeMenu();render()});
+const toTop=document.getElementById("toTop"),ring=document.getElementById("ringProg");
+window.addEventListener("scroll",()=>{
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?h.scrollTop/max:0;
+ ring.style.strokeDashoffset=150.8*(1-pct);
+ toTop.classList.toggle("show",h.scrollTop>520);
+},{passive:true});
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+buildMenu();
+render();
+</script>
+</body>
+</html>
